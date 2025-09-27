@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -25,6 +24,7 @@
             --card-border: rgba(0, 169, 255, 0.2);
             --font-main: 'Tajawal', sans-serif;
             --warning-color: #FF4D4D;
+            --thumb-color: var(--primary-accent); /* متغير جديد للتحكم في لون مقبض الشريط */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -35,7 +35,7 @@
             font-family: var(--font-main);
             line-height: 1.7;
             overflow-x: hidden;
-            background-image: radial-gradient(circle at 1% 1%, rgba(0, 169, 255, 0.15) 0px, transparent_50%),
+            background-image: radial-gradient(circle at 1% 1%, rgba(0, 169, 255, 0.15) 0px, transparent 50%),
                               radial-gradient(circle at 99% 99%, rgba(160, 118, 249, 0.15) 0px, transparent 50%);
         }
         
@@ -90,8 +90,8 @@
         .info-box .value { font-size: 1.2rem; font-weight: 700; }
         
         .spectrum-slider { -webkit-appearance: none; width: 100%; height: 8px; background: var(--card-bg); border-radius: 5px; outline: none; transition: opacity .2s; cursor: pointer; }
-        .spectrum-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 25px; height: 25px; background: var(--primary-accent); border-radius: 50%; border: 3px solid var(--bg-color); box-shadow: 0 0 10px var(--primary-accent); }
-        .spectrum-slider::-moz-range-thumb { width: 25px; height: 25px; background: var(--primary-accent); border-radius: 50%; border: 3px solid var(--bg-color); box-shadow: 0 0 10px var(--primary-accent); }
+        .spectrum-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 25px; height: 25px; background: var(--thumb-color); border-radius: 50%; border: 3px solid var(--bg-color); box-shadow: 0 0 10px var(--thumb-color); transition: background-color 0.4s; }
+        .spectrum-slider::-moz-range-thumb { width: 25px; height: 25px; background: var(--thumb-color); border-radius: 50%; border: 3px solid var(--bg-color); box-shadow: 0 0 10px var(--thumb-color); transition: background-color 0.4s; }
         
         .warning-card { border-left: 5px solid var(--warning-color); }
         .warning-card h3 { color: var(--warning-color); }
@@ -99,7 +99,6 @@
         .warning-list li { margin-bottom: 15px; display: flex; align-items: flex-start; }
         .warning-list .icon { color: var(--warning-color); margin-left: 15px; margin-top: 5px; }
         
-        /* -- تصميم جدول الحمل الأقصى -- */
         .table-container { overflow-x: auto; }
         .max-load-table { width: 100%; border-collapse: collapse; margin-top: 30px; text-align: center; background: var(--card-bg); border-radius: 10px; overflow: hidden; }
         .max-load-table th, .max-load-table td { padding: 15px; }
@@ -110,6 +109,7 @@
         .max-load-table td strong { color: var(--text-color); font-weight: 700; }
         
         footer { text-align: center; padding: 50px 20px; margin-top: 80px; color: var(--text-muted); font-size: 0.9rem; }
+        .credits { margin-top: 15px; font-weight: 700; color: var(--secondary-accent); letter-spacing: 1px; }
 
         @media (min-width: 992px) {
             .spectrum-container { grid-template-columns: 1fr 1fr; }
@@ -122,7 +122,7 @@
     <header class="hero container">
         <div class="reveal">
             <h1>أسس التدريب الرياضي <br><span class="highlight">المرجع العلمي للأداء</span></h1>
-            <p>ملخص لمبادئ التدريب الرياضي، يجمع بين الدقة الأكاديمية والتصميم التفاعلي الحديث، لتقديم فهم عميق لكيفية بناء القوة وتحقيق الأداء الأمثل.</p>
+            <p>مرجع علمي تفاعلي لمبادئ التدريب الرياضي، يجمع بين الدقة الأكاديمية والتصميم الحديث، لتقديم فهم عميق لكيفية بناء القوة وتحقيق الأداء الأمثل.</p>
         </div>
     </header>
 
@@ -246,8 +246,8 @@
     </main>
     
     <footer>
-        <p>تم تصميم هذه الصفحة كملخص علمي وتفاعلي لطلاب كلية علوم الرياضة جامعة اسيوط ، بناءً على مذكرة "مبادئ وأسس التدريب الرياضي" للدكتور احمد صلاح قراعة .</p>
-        <p>Seif X DebiaN</p>
+        <p>تم تصميم هذه الصفحة كمرجع علمي وتفاعلي لطلاب كلية علوم الرياضة بجامعة أسيوط، بناءً على مذكرة "مبادئ وأسس التدريب الرياضي" للدكتور أحمد صلاح قراعة.</p>
+        <p class="credits">Seif X DebiaN</p>
     </footer>
 
     <script>
@@ -284,7 +284,7 @@
                     pulseEl.textContent = data.pulse;
                     repsEl.textContent = data.reps;
                     levelEl.style.color = data.color;
-                    slider.style.setProperty('--thumb-color', data.color);
+                    document.documentElement.style.setProperty('--thumb-color', data.color);
                 }
             }
             slider.addEventListener('input', (e) => updateSpectrum(e.target.value));
